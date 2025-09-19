@@ -1,0 +1,3069 @@
+{
+    "schemes": [
+        "http"
+    ],
+    "swagger": "2.0",
+    "info": {
+        "description": "This is a mock API gateway for 5G core network functions.",
+        "title": "5G API Gateway",
+        "termsOfService": "http://swagger.io/terms/",
+        "contact": {
+            "name": "API Support",
+            "url": "http://www.swagger.io/support",
+            "email": "support@swagger.io"
+        },
+        "license": {
+            "name": "Apache 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+        },
+        "version": "1.0.0"
+    },
+    "host": "localhost:8080",
+    "basePath": "/",
+    "paths": {
+        "/login": {
+            "post": {
+                "description": "Logs in a user with a mock username and password and returns a JWT token.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Authenticate user and get a JWT token",
+                "parameters": [
+                    {
+                        "description": "Login credentials",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/controllers.LoginRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful authentication",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/nnef-dnai-mapping/v1/subscriptions": {
+            "post": {
+                "description": "Creates a new subscription for DNAI mapping events.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "DNAI Mapping"
+                ],
+                "summary": "Create a new DNAI Mapping subscription",
+                "parameters": [
+                    {
+                        "description": "DNAI Mapping Subscription Data",
+                        "name": "subData",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.DnaiMapSub"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/models.DnaiMapSub"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid request body",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/nnef-dnai-mapping/v1/subscriptions/{subscriptionId}": {
+            "delete": {
+                "description": "Deletes a specific DNAI Mapping subscription.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "DNAI Mapping"
+                ],
+                "summary": "Delete a DNAI Mapping subscription",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Identifier of the subscription",
+                        "name": "subscriptionId",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "description": "Subscription not found",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    }
+                }
+            }
+        },
+        "/nnef-eas-deployment/v1/subscriptions": {
+            "post": {
+                "description": "Creates a new subscription for EAS deployment events.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "EAS Deployment"
+                ],
+                "summary": "Create a new EAS Deployment subscription",
+                "parameters": [
+                    {
+                        "description": "EAS Deployment Subscription Data",
+                        "name": "subData",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.EasDeploySubData"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/models.EasDeploySubData"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid request body",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/nnef-eas-deployment/v1/subscriptions/{subscriptionId}": {
+            "get": {
+                "description": "Retrieves an individual EAS Deployment subscription by its ID.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "EAS Deployment"
+                ],
+                "summary": "Retrieve an EAS Deployment subscription",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Identifier of the subscription",
+                        "name": "subscriptionId",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.EasDeploySubData"
+                        }
+                    },
+                    "404": {
+                        "description": "Subscription not found",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "Deletes a specific EAS Deployment subscription.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "EAS Deployment"
+                ],
+                "summary": "Delete an EAS Deployment subscription",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Identifier of the subscription",
+                        "name": "subscriptionId",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "description": "Subscription not found",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    }
+                }
+            }
+        },
+        "/nnef-eventexposure/v1/subscriptions": {
+            "post": {
+                "description": "Creates a new event exposure subscription.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Event Exposure"
+                ],
+                "summary": "Create an event exposure subscription",
+                "parameters": [
+                    {
+                        "description": "Event Exposure Subscription",
+                        "name": "subscription",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.NefEventExposureSubsc"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/models.NefEventExposureSubsc"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid request body",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/nnef-pfdmanagement/v1/applications": {
+            "get": {
+                "description": "Retrieves a list of PFDs for all or specified application identifiers.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PFD Management"
+                ],
+                "summary": "Fetch all PFDs or a list of PFDs for specific application identifiers",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Application identifiers to filter by (comma-separated)",
+                        "name": "appId",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/models.PfdDataForApp"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid parameter format",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    }
+                }
+            }
+        },
+        "/nnef-pfdmanagement/v1/applications/partialpull": {
+            "post": {
+                "description": "Allows for partial retrieval and update of PFDs based on a PFD update request.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PFD Management"
+                ],
+                "summary": "Partially retrieve and update PFDs",
+                "parameters": [
+                    {
+                        "description": "PFD Update Request",
+                        "name": "pfdUpdateReq",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.PfdUpdateReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/models.PfdDataForApp"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid request body",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/nnef-pfdmanagement/v1/applications/{appId}": {
+            "get": {
+                "description": "Retrieves PFDs for a single, specific application identifier.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PFD Management"
+                ],
+                "summary": "Fetch PFDs for a specific application identifier",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Application identifier",
+                        "name": "appId",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.PfdDataForApp"
+                        }
+                    },
+                    "404": {
+                        "description": "Application PFDs not found",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    }
+                }
+            }
+        },
+        "/nnef-pfdmanagement/v1/subscriptions": {
+            "post": {
+                "description": "Creates a new subscription for PFD management events.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PFD Subscriptions"
+                ],
+                "summary": "Create a PFD management subscription",
+                "parameters": [
+                    {
+                        "description": "PFD Subscription",
+                        "name": "subscription",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.PfdSubscription"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/models.PfdSubscription"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid request body",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/nnef-pfdmanagement/v1/subscriptions/{subscriptionId}": {
+            "put": {
+                "description": "Modifies or replaces an existing PFD management subscription.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PFD Subscriptions"
+                ],
+                "summary": "Modify a PFD management subscription",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Identifier of the PFD subscription",
+                        "name": "subscriptionId",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Updated PFD Subscription",
+                        "name": "subscription",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.PfdSubscription"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.PfdSubscription"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid request body",
+                        "schema": {
+                            "$ref": "#/definitions/models.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Subscription not found",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "Deletes an existing PFD management subscription.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PFD Subscriptions"
+                ],
+                "summary": "Delete a PFD management subscription",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Identifier of the PFD subscription",
+                        "name": "subscriptionId",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "description": "Subscription not found",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    }
+                }
+            }
+        },
+        "/nnef-smcontext/v1/sm-contexts": {
+            "post": {
+                "description": "Creates a new SM Context, simulating the process of setting up a PDU Session.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "SM Context"
+                ],
+                "summary": "Create a new SM Context",
+                "parameters": [
+                    {
+                        "description": "SM Context Creation Request",
+                        "name": "smContextReq",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.SmContextCreateReqData"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/models.SmContext"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid request body",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    }
+                }
+            }
+        },
+        "/nnef-smcontext/v1/sm-contexts/{smContextId}/deliver": {
+            "post": {
+                "description": "Delivers Mobile-Originated data to a specific SM Context.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "SM Context"
+                ],
+                "summary": "Deliver data to an SM Context",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Identifier of the SM Context",
+                        "name": "smContextId",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Deliver Request",
+                        "name": "deliverReq",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.DeliverReqData"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.SmsDeliveryData"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid request body",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    },
+                    "404": {
+                        "description": "SM Context not found",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    }
+                }
+            }
+        },
+        "/nnef-smcontext/v1/sm-contexts/{smContextId}/release": {
+            "post": {
+                "description": "Releases a previously created SM Context.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "SM Context"
+                ],
+                "summary": "Release an SM Context",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Identifier of the SM Context",
+                        "name": "smContextId",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "SM Context Release Request",
+                        "name": "releaseReq",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.SmContextReleaseData"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "400": {
+                        "description": "Invalid request body",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    },
+                    "404": {
+                        "description": "SM Context not found",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    }
+                }
+            }
+        },
+        "/nnef-smcontext/v1/sm-contexts/{smContextId}/update": {
+            "post": {
+                "description": "Updates a previously created SM Context with new information.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "SM Context"
+                ],
+                "summary": "Update an SM Context",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Identifier of the SM Context",
+                        "name": "smContextId",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "SM Context Update Request",
+                        "name": "updateReq",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.SmContextUpdateData"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "400": {
+                        "description": "Invalid request body",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    },
+                    "404": {
+                        "description": "SM Context not found",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    }
+                }
+            }
+        },
+        "/nnef-smservice/v1/sm-contexts/{supi}/sendsms": {
+            "post": {
+                "description": "Sends an SMS payload for a given UE. The request body is multipart/related.",
+                "consumes": [
+                    "multipart/related"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "SMS Service"
+                ],
+                "summary": "Send SMS payload",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Identifier of the UE (SUPI)",
+                        "name": "supi",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "SMS Payload",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.SmsDeliveryData"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid request body",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    },
+                    "415": {
+                        "description": "Unsupported Media Type",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    }
+                }
+            }
+        },
+        "/nnef-traffic-influence-data/v1/subscriptions": {
+            "get": {
+                "description": "Retrieves a list of all existing traffic influence subscriptions.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Traffic Influence Subscriptions"
+                ],
+                "summary": "Read all traffic influence subscriptions",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/models.TrafficInfluDataSub"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Creates a new subscription to monitor and report on traffic influence data.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Traffic Influence Subscriptions"
+                ],
+                "summary": "Create a new traffic influence subscription",
+                "parameters": [
+                    {
+                        "description": "Traffic Influence Subscription",
+                        "name": "subscription",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.TrafficInfluDataSub"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/models.TrafficInfluDataSub"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid request body",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    }
+                }
+            }
+        },
+        "/nnef-traffic-influence-data/v1/subscriptions/{subscriptionId}": {
+            "get": {
+                "description": "Retrieves the details of a specific traffic influence subscription by its ID.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Traffic Influence Subscriptions"
+                ],
+                "summary": "Read an individual traffic influence subscription",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Identifier of the traffic influence subscription",
+                        "name": "subscriptionId",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.TrafficInfluDataSub"
+                        }
+                    },
+                    "404": {
+                        "description": "Subscription not found",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "description": "Replaces an existing traffic influence subscription with new data.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Traffic Influence Subscriptions"
+                ],
+                "summary": "Replace an individual traffic influence subscription",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Identifier of the traffic influence subscription",
+                        "name": "subscriptionId",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Updated Traffic Influence Subscription",
+                        "name": "subscription",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.TrafficInfluDataSub"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.TrafficInfluDataSub"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid request body",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    },
+                    "404": {
+                        "description": "Subscription not found",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "Deletes a specific traffic influence subscription by its ID.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Traffic Influence Subscriptions"
+                ],
+                "summary": "Delete a traffic influence subscription",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Identifier of the traffic influence subscription",
+                        "name": "subscriptionId",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "description": "Subscription not found",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    }
+                }
+            }
+        },
+        "/nnef-ueid/v1/fetch": {
+            "post": {
+                "description": "Fetches the Internal UE Identifier (SUPI) for a given External UE Identifier (e.g., GPSI).",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "UEID"
+                ],
+                "summary": "Fetch an Internal UE Identifier (SUPI)",
+                "parameters": [
+                    {
+                        "description": "UE ID Request",
+                        "name": "ueidReq",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.UeIdReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.UeIdResp"
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid request body",
+                        "schema": {
+                            "$ref": "#/definitions/gin.H"
+                        }
+                    },
+                    "404": {
+                        "description": "UE ID not found"
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "common_data.Circle": {
+            "type": "object",
+            "properties": {
+                "point": {
+                    "$ref": "#/definitions/common_data.Point"
+                },
+                "radius": {
+                    "type": "number"
+                }
+            }
+        },
+        "common_data.Condition": {
+            "type": "object",
+            "properties": {
+                "conditionType": {
+                    "$ref": "#/definitions/common_data.ConditionNotificationType"
+                },
+                "eventThreshold": {
+                    "type": "integer"
+                },
+                "reportingInterval": {
+                    "type": "integer"
+                },
+                "thresholdValue": {
+                    "type": "number"
+                },
+                "triggeringCondition": {
+                    "type": "string"
+                }
+            }
+        },
+        "common_data.ConditionNotificationType": {
+            "type": "string",
+            "enum": [
+                "TRIGGERED",
+                "PERIODIC",
+                "THRESHOLD",
+                "EVENT_BASED"
+            ],
+            "x-enum-varnames": [
+                "ConditionNotificationTypeTriggered",
+                "ConditionNotificationTypePeriodic",
+                "ConditionNotificationTypeThreshold",
+                "ConditionNotificationTypeEventBased"
+            ]
+        },
+        "common_data.DdnFailureSubscription": {
+            "type": "object",
+            "properties": {
+                "dnaiList": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "notificationUri": {
+                    "type": "string"
+                },
+                "subscriptionId": {
+                    "type": "string"
+                },
+                "supportedFeatures": {
+                    "type": "string"
+                }
+            }
+        },
+        "common_data.Ecgi": {
+            "type": "object",
+            "properties": {
+                "eutraCellId": {
+                    "type": "string"
+                },
+                "plmnId": {
+                    "$ref": "#/definitions/common_data.PlmnId"
+                }
+            }
+        },
+        "common_data.EllipsoidArc": {
+            "type": "object",
+            "properties": {
+                "endAngle": {
+                    "type": "number"
+                },
+                "innerRadius": {
+                    "type": "number"
+                },
+                "outerRadius": {
+                    "type": "number"
+                },
+                "point": {
+                    "$ref": "#/definitions/common_data.Point"
+                },
+                "startAngle": {
+                    "type": "number"
+                }
+            }
+        },
+        "common_data.EthFlowDescription": {
+            "type": "object",
+            "properties": {
+                "destMacAddr": {
+                    "type": "string"
+                },
+                "ethFlows": {
+                    "description": "Example: [\"0x0800\", \"0x0806\"]",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "ethPduSessInfo": {
+                    "$ref": "#/definitions/common_data.EthPduSessionInfo"
+                },
+                "ethType": {
+                    "type": "string"
+                },
+                "fComponents": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "sourceMacAddr": {
+                    "type": "string"
+                },
+                "vlanTags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common_data.VlanTag"
+                    }
+                }
+            }
+        },
+        "common_data.EthPduSessionInfo": {
+            "type": "object",
+            "properties": {
+                "pduSessionId": {
+                    "type": "string"
+                }
+            }
+        },
+        "common_data.EutraLocation": {
+            "type": "object",
+            "properties": {
+                "ageOfLocationInformation": {
+                    "type": "integer"
+                },
+                "ecgi": {
+                    "$ref": "#/definitions/common_data.Ecgi"
+                },
+                "tai": {
+                    "$ref": "#/definitions/common_data.Tai"
+                }
+            }
+        },
+        "common_data.EventNotificationMode": {
+            "type": "string",
+            "enum": [
+                "DIRECT",
+                "DEFERRED",
+                "BOTH",
+                "NONE"
+            ],
+            "x-enum-varnames": [
+                "EventNotificationModeDirect",
+                "EventNotificationModeDeferred",
+                "EventNotificationModeBoth",
+                "EventNotificationModeNone"
+            ]
+        },
+        "common_data.GeraLocation": {
+            "type": "object",
+            "properties": {
+                "geranCellId": {
+                    "type": "string"
+                },
+                "tai": {
+                    "$ref": "#/definitions/common_data.Tai"
+                }
+            }
+        },
+        "common_data.GlobalRanNodeId": {
+            "type": "object",
+            "properties": {
+                "nfId": {
+                    "description": "NF Instance Identifier",
+                    "type": "string"
+                },
+                "plmnId": {
+                    "description": "Permanent Land Mobile Network Identifier",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/common_data.PlmnId"
+                        }
+                    ]
+                },
+                "ranNodeId": {
+                    "description": "RAN Node Identifier",
+                    "type": "string"
+                }
+            }
+        },
+        "common_data.GroupReportCondition": {
+            "type": "object",
+            "properties": {
+                "conditions": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common_data.Condition"
+                    }
+                },
+                "eventThreshold": {
+                    "type": "integer"
+                },
+                "groupId": {
+                    "type": "string"
+                },
+                "notificationMode": {
+                    "$ref": "#/definitions/common_data.EventNotificationMode"
+                },
+                "notificationTypes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common_data.NotificationType"
+                    }
+                },
+                "reportingInterval": {
+                    "type": "integer"
+                },
+                "supportedFeatures": {
+                    "type": "string"
+                }
+            }
+        },
+        "common_data.IpAddr": {
+            "type": "object",
+            "properties": {
+                "ipv4Addr": {
+                    "type": "string"
+                },
+                "ipv6Addr": {
+                    "type": "string"
+                },
+                "ipv6Prefix": {
+                    "type": "string"
+                }
+            }
+        },
+        "common_data.IpFlowDescription": {
+            "type": "object",
+            "properties": {
+                "ipTrafficFilter": {
+                    "$ref": "#/definitions/common_data.IpTrafficFilter"
+                },
+                "packetFilterSet": {
+                    "$ref": "#/definitions/common_data.PacketFilterSet"
+                },
+                "packetFilterUsage": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "common_data.IpTrafficFilter": {
+            "type": "object",
+            "properties": {
+                "destIpAddr": {
+                    "type": "string"
+                },
+                "destPort": {
+                    "type": "string"
+                },
+                "direction": {
+                    "type": "string"
+                },
+                "flowLabel": {
+                    "type": "string"
+                },
+                "protol": {
+                    "type": "string"
+                },
+                "srcIpAddr": {
+                    "type": "string"
+                },
+                "srcPort": {
+                    "type": "string"
+                }
+            }
+        },
+        "common_data.LocationArea5G": {
+            "type": "object",
+            "properties": {
+                "eutraCellIdList": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "globalRanNodeIdList": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common_data.GlobalRanNodeId"
+                    }
+                },
+                "ncgiList": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common_data.Ncgi"
+                    }
+                }
+            }
+        },
+        "common_data.N3gaLocation": {
+            "type": "object",
+            "properties": {
+                "n3IwfId": {
+                    "type": "string"
+                },
+                "n3gppTai": {
+                    "$ref": "#/definitions/common_data.Tai"
+                },
+                "portNumber": {
+                    "type": "integer"
+                },
+                "ueIpv4Addr": {
+                    "type": "string"
+                },
+                "ueIpv6Addr": {
+                    "type": "string"
+                }
+            }
+        },
+        "common_data.Ncgi": {
+            "type": "object",
+            "properties": {
+                "nrCellId": {
+                    "description": "NR Cell Identity",
+                    "type": "string"
+                },
+                "plmnId": {
+                    "description": "Permanent Land Mobile Network Identifier",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/common_data.PlmnId"
+                        }
+                    ]
+                }
+            }
+        },
+        "common_data.NotificationType": {
+            "type": "string",
+            "enum": [
+                "N1_MESSAGE",
+                "N2_INFORMATION",
+                "DATA_REPORT",
+                "EVENT_TRIGGERED",
+                "PERIODIC",
+                "THRESHOLD_REACHED",
+                "CONDITION_MET"
+            ],
+            "x-enum-varnames": [
+                "NotificationTypeN1_MESSAGE",
+                "NotificationTypeN2_INFORMATION",
+                "NotificationTypeDATA_REPORT",
+                "NotificationTypeEVENT_TRIGGERED",
+                "NotificationTypePERIODIC",
+                "NotificationTypeTHRESHOLD_REACHED",
+                "NotificationTypeCONDITION_MET"
+            ]
+        },
+        "common_data.NrLocation": {
+            "type": "object",
+            "properties": {
+                "ageOfLocationInformation": {
+                    "type": "integer"
+                },
+                "ncgi": {
+                    "$ref": "#/definitions/common_data.Ncgi"
+                },
+                "tai": {
+                    "$ref": "#/definitions/common_data.Tai"
+                }
+            }
+        },
+        "common_data.PacketFilter": {
+            "type": "object",
+            "properties": {
+                "direction": {
+                    "type": "string"
+                },
+                "identifier": {
+                    "type": "integer"
+                },
+                "localAddress": {
+                    "type": "string"
+                },
+                "localPort": {
+                    "type": "string"
+                },
+                "protocol": {
+                    "type": "integer"
+                },
+                "remoteAddress": {
+                    "type": "string"
+                },
+                "remotePort": {
+                    "type": "string"
+                }
+            }
+        },
+        "common_data.PacketFilterSet": {
+            "type": "object",
+            "properties": {
+                "packetFilterList": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common_data.PacketFilter"
+                    }
+                }
+            }
+        },
+        "common_data.PlmnId": {
+            "type": "object",
+            "properties": {
+                "mcc": {
+                    "description": "Mobile Country Code",
+                    "type": "string"
+                },
+                "mnc": {
+                    "description": "Mobile Network Code",
+                    "type": "string"
+                }
+            }
+        },
+        "common_data.Point": {
+            "type": "object",
+            "properties": {
+                "lat": {
+                    "type": "number"
+                },
+                "lon": {
+                    "type": "number"
+                }
+            }
+        },
+        "common_data.ReportingInformation": {
+            "type": "object",
+            "properties": {
+                "conds": {
+                    "$ref": "#/definitions/common_data.Condition"
+                },
+                "eventSubs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "evoNotifMethod": {
+                    "$ref": "#/definitions/common_data.EventNotificationMode"
+                },
+                "groupRepCond": {
+                    "$ref": "#/definitions/common_data.GroupReportCondition"
+                },
+                "maxReportNbr": {
+                    "type": "integer"
+                },
+                "monDur": {
+                    "description": "Using common_data.DateTime for date-time format",
+                    "type": "string"
+                },
+                "notifType": {
+                    "$ref": "#/definitions/common_data.NotificationType"
+                },
+                "notificationUri": {
+                    "type": "string"
+                },
+                "recurReports": {
+                    "type": "boolean"
+                },
+                "repPeriod": {
+                    "type": "integer"
+                },
+                "samplePer": {
+                    "type": "integer"
+                }
+            }
+        },
+        "common_data.ServiceArea": {
+            "type": "object",
+            "properties": {
+                "locationArea": {
+                    "$ref": "#/definitions/common_data.LocationArea5G"
+                },
+                "plmnId": {
+                    "$ref": "#/definitions/common_data.PlmnId"
+                }
+            }
+        },
+        "common_data.Snssai": {
+            "type": "object",
+            "properties": {
+                "sd": {
+                    "type": "string"
+                },
+                "sst": {
+                    "type": "integer"
+                }
+            }
+        },
+        "common_data.Tai": {
+            "type": "object",
+            "properties": {
+                "dcnr": {
+                    "description": "DCNR (Dual Connectivity with New Radio) supported indication",
+                    "type": "boolean"
+                },
+                "nid": {
+                    "description": "Network Identifier",
+                    "type": "string"
+                },
+                "plmnId": {
+                    "description": "Permanent Land Mobile Network Identifier",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/common_data.PlmnId"
+                        }
+                    ]
+                },
+                "tac": {
+                    "description": "Tracking Area Code",
+                    "type": "string"
+                }
+            }
+        },
+        "common_data.TrafficRoute": {
+            "type": "object",
+            "properties": {
+                "dnai": {
+                    "type": "string"
+                },
+                "ipv4Addr": {
+                    "type": "string"
+                },
+                "ipv6Addr": {
+                    "type": "string"
+                },
+                "macAddr48": {
+                    "type": "string"
+                },
+                "portNumber": {
+                    "type": "integer"
+                },
+                "uri": {
+                    "type": "string"
+                }
+            }
+        },
+        "common_data.UserLocation": {
+            "type": "object",
+            "properties": {
+                "eutraLocation": {
+                    "$ref": "#/definitions/common_data.EutraLocation"
+                },
+                "geraLocation": {
+                    "$ref": "#/definitions/common_data.GeraLocation"
+                },
+                "n3gaLocation": {
+                    "$ref": "#/definitions/common_data.N3gaLocation"
+                },
+                "nrLocation": {
+                    "$ref": "#/definitions/common_data.NrLocation"
+                },
+                "utraLocation": {
+                    "$ref": "#/definitions/common_data.UtraLocation"
+                }
+            }
+        },
+        "common_data.UtraLocation": {
+            "type": "object",
+            "properties": {
+                "tai": {
+                    "$ref": "#/definitions/common_data.Tai"
+                },
+                "utraCellId": {
+                    "type": "string"
+                }
+            }
+        },
+        "common_data.VlanTag": {
+            "type": "object",
+            "properties": {
+                "cfi": {
+                    "type": "integer"
+                },
+                "pcp": {
+                    "type": "integer"
+                },
+                "vlanId": {
+                    "type": "integer"
+                }
+            }
+        },
+        "controllers.LoginRequest": {
+            "type": "object",
+            "required": [
+                "password",
+                "username"
+            ],
+            "properties": {
+                "password": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                }
+            }
+        },
+        "gin.H": {
+            "type": "object",
+            "additionalProperties": {}
+        },
+        "models.AddrFqdn": {
+            "type": "object",
+            "properties": {
+                "fqdn": {
+                    "type": "string"
+                },
+                "port": {
+                    "type": "integer"
+                }
+            }
+        },
+        "models.CollectiveBehaviourFilter": {
+            "type": "object",
+            "properties": {
+                "collectiveAttribute": {
+                    "description": "e.g., \"URBAN\", \"RURAL\"",
+                    "type": "string"
+                },
+                "dataProcessingType": {
+                    "description": "e.g., \"AGGREGATION\"",
+                    "type": "string"
+                }
+            }
+        },
+        "models.CollectiveBehaviourInfo": {
+            "type": "object",
+            "properties": {
+                "behavior": {
+                    "description": "e.g., \"NORMAL\", \"ABNORMAL\"",
+                    "type": "string"
+                },
+                "collBhvId": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.CommunicationCollection": {
+            "type": "object",
+            "properties": {
+                "commDuration": {
+                    "type": "integer"
+                },
+                "commType": {
+                    "description": "e.g., \"SESSION\", \"TRANSACTION\"",
+                    "type": "string"
+                }
+            }
+        },
+        "models.ConsumptionReportingUnitsCollection": {
+            "type": "object",
+            "properties": {
+                "unit": {
+                    "description": "This would likely have fields related to consumption reports.\nExample: BytesConsumed int64 `json:\"bytesConsumed,omitempty\"`\nThis often references `TS26512_CommonData.yaml#/components/schemas/ConsumptionReport`\nFor now, it's a placeholder struct.",
+                    "type": "string"
+                }
+            }
+        },
+        "models.DatVolTransTimeCollection": {
+            "type": "object",
+            "properties": {
+                "avgTransferTime": {
+                    "type": "integer"
+                }
+            }
+        },
+        "models.DeliverReqData": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/models.RefToBinaryData"
+                }
+            }
+        },
+        "models.DispersionCollection": {
+            "type": "object",
+            "properties": {
+                "dispersion": {
+                    "description": "e.g., \"HIGH\", \"LOW\"",
+                    "type": "string"
+                },
+                "networkArea": {
+                    "$ref": "#/definitions/models.NetworkAreaInfo"
+                },
+                "trafficType": {
+                    "description": "e.g., \"UL\", \"DL\"",
+                    "type": "string"
+                }
+            }
+        },
+        "models.DnaiInformation": {
+            "type": "object",
+            "properties": {
+                "easIpAddress": {
+                    "description": "Simplified for this example.",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "models.DnaiMapSub": {
+            "type": "object",
+            "properties": {
+                "dnai": {
+                    "type": "string"
+                },
+                "notifCorrId": {
+                    "type": "string"
+                },
+                "notifUri": {
+                    "type": "string"
+                },
+                "subscriptionId": {
+                    "type": "string"
+                },
+                "suci": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.DnnSnssaiInformation": {
+            "type": "object",
+            "properties": {
+                "dnn": {
+                    "type": "string"
+                },
+                "snssai": {
+                    "$ref": "#/definitions/models.Snssai"
+                }
+            }
+        },
+        "models.DynamicPolicyInvocationsCollection": {
+            "type": "object",
+            "properties": {
+                "policyAction": {
+                    "description": "Example: Invocations []DynamicPolicyInvocation `json:\"invocations\"`",
+                    "type": "string"
+                }
+            }
+        },
+        "models.EasDeployInfoData": {
+            "type": "object",
+            "properties": {
+                "appId": {
+                    "type": "string"
+                },
+                "dnaiInfos": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "#/definitions/models.DnaiInformation"
+                    }
+                },
+                "dnn": {
+                    "type": "string"
+                },
+                "fqdnPatternList": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.FqdnPatternMatchingRule"
+                    }
+                },
+                "internalGroupId": {
+                    "type": "string"
+                },
+                "snssai": {
+                    "$ref": "#/definitions/models.Snssai"
+                },
+                "targetAfId": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.EasDeploySubData": {
+            "type": "object",
+            "properties": {
+                "appId": {
+                    "type": "string"
+                },
+                "dnnSnssaiInfos": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.DnnSnssaiInformation"
+                    }
+                },
+                "eventId": {
+                    "$ref": "#/definitions/models.EasEvent"
+                },
+                "eventsNotifs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.EasDeployInfoData"
+                    }
+                },
+                "immRep": {
+                    "type": "boolean"
+                },
+                "interGroupId": {
+                    "type": "string"
+                },
+                "notifId": {
+                    "type": "string"
+                },
+                "notifUri": {
+                    "type": "string"
+                },
+                "subscriptionId": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.EasEvent": {
+            "type": "string",
+            "enum": [
+                "EAS_INFO_CHG"
+            ],
+            "x-enum-varnames": [
+                "EasInfoChg"
+            ]
+        },
+        "models.ErrorResponse": {
+            "type": "object",
+            "properties": {
+                "error": {
+                    "type": "string",
+                    "example": "Invalid request body"
+                }
+            }
+        },
+        "models.ExceptionInfo": {
+            "type": "object",
+            "properties": {
+                "ddnFailureSubs": {
+                    "$ref": "#/definitions/common_data.DdnFailureSubscription"
+                },
+                "expId": {
+                    "type": "string"
+                },
+                "expType": {
+                    "description": "e.g., \"DDN_FAILURE\"",
+                    "type": "string"
+                }
+            }
+        },
+        "models.FlowInfo": {
+            "type": "object",
+            "properties": {
+                "ethFlows": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common_data.EthFlowDescription"
+                    }
+                },
+                "flowId": {
+                    "description": "This struct is part of a larger `Flow` type in TS29122.\nFor simplicity, here we include basic fields if any.",
+                    "type": "integer"
+                },
+                "ipFlows": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common_data.IpFlowDescription"
+                    }
+                },
+                "packetFilterSet": {
+                    "$ref": "#/definitions/common_data.PacketFilterSet"
+                }
+            }
+        },
+        "models.FqdnPatternMatchingRule": {
+            "type": "object",
+            "properties": {
+                "pattern": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.GNSSAssistDataInfo": {
+            "type": "object",
+            "properties": {
+                "gnssAssistData": {
+                    "type": "string"
+                },
+                "servArea": {
+                    "$ref": "#/definitions/models.GNSSServArea"
+                },
+                "sourceInfo": {
+                    "$ref": "#/definitions/models.GeographicalCoordinates"
+                }
+            }
+        },
+        "models.GNSSServArea": {
+            "type": "object",
+            "properties": {
+                "geographicalArea": {
+                    "$ref": "#/definitions/models.GeographicArea"
+                },
+                "taiList": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common_data.Tai"
+                    }
+                }
+            }
+        },
+        "models.GeographicArea": {
+            "type": "object",
+            "properties": {
+                "circle": {
+                    "$ref": "#/definitions/common_data.Circle"
+                },
+                "ellipses": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common_data.EllipsoidArc"
+                    }
+                },
+                "polygons": {
+                    "type": "array",
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/definitions/common_data.Point"
+                        }
+                    }
+                }
+            }
+        },
+        "models.GeographicalCoordinates": {
+            "type": "object",
+            "properties": {
+                "lat": {
+                    "type": "number"
+                },
+                "lon": {
+                    "type": "number"
+                }
+            }
+        },
+        "models.MSAccessActivityCollection": {
+            "type": "object",
+            "properties": {
+                "accessType": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.MediaStreamingAccessEvent": {
+            "type": "object",
+            "properties": {
+                "correlationId": {
+                    "type": "string"
+                },
+                "mediaStreamingAccess": {
+                    "description": "MediaStreamingAccess (from TS26512_CommonData.yaml#/components/schemas/MediaStreamingAccess)\nExample: AccessType string `json:\"accessType,omitempty\"`\nPlaceholder for the referenced schema",
+                    "type": "string"
+                },
+                "recordingOrder": {
+                    "type": "integer"
+                },
+                "timestamp": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.MediaStreamingAccessesCollection": {
+            "type": "object",
+            "properties": {
+                "collectionTimestamp": {
+                    "type": "string"
+                },
+                "endTimestamp": {
+                    "type": "string"
+                },
+                "records": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.MediaStreamingAccessEvent"
+                    }
+                },
+                "sampleCount": {
+                    "type": "integer"
+                },
+                "startTimestamp": {
+                    "type": "string"
+                },
+                "streamingDirection": {
+                    "description": "\"UL\", \"DL\", \"BIDIRECTIONAL\"",
+                    "type": "string"
+                },
+                "summarisations": {
+                    "description": "This is an array of unspecified objects",
+                    "type": "array",
+                    "items": {}
+                }
+            }
+        },
+        "models.MsConsumptionCollection": {
+            "type": "object",
+            "properties": {
+                "consumedBytes": {
+                    "type": "integer"
+                }
+            }
+        },
+        "models.MsDynPolicyInvocationCollection": {
+            "type": "object",
+            "properties": {
+                "policyAction": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.MsNetAssInvocationCollection": {
+            "type": "object",
+            "properties": {
+                "invocationType": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.MsQoeMetricsCollection": {
+            "type": "object",
+            "properties": {
+                "qoeMetric": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.NefEvent": {
+            "type": "string",
+            "enum": [
+                "SVC_EXPERIENCE",
+                "UE_MOBILITY",
+                "UE_COMM",
+                "EXCEPTIONS",
+                "USER_DATA_CONGESTION",
+                "PERF_DATA",
+                "DISPERSION",
+                "COLLECTIVE_BEHAVIOUR",
+                "MS_QOE_METRICS",
+                "MS_CONSUMPTION",
+                "MS_NET_ASSIST_INVOCATION",
+                "MS_DYN_POLICY_INVOCATION",
+                "MS_ACCESS_ACTIVITY",
+                "GNSS_ASSISTANCE_DATA",
+                "DATA_VOLUME_TRANSFER_TIME"
+            ],
+            "x-enum-varnames": [
+                "NefEventSvcExperience",
+                "NefEventUeMobility",
+                "NefEventUeComm",
+                "NefEventExceptions",
+                "NefEventUserDataCongestion",
+                "NefEventPerfData",
+                "NefEventDispersion",
+                "NefEventCollectiveBehaviour",
+                "NefEventMsQoeMetrics",
+                "NefEventMsConsumption",
+                "NefEventMsNetAssistInvocation",
+                "NefEventMsDynPolicyInvocation",
+                "NefEventMsAccessActivity",
+                "NefEventGnssAssistanceData",
+                "NefEventDataVolumeTransferTime"
+            ]
+        },
+        "models.NefEventExposureSubsc": {
+            "type": "object",
+            "properties": {
+                "dataAccProfId": {
+                    "type": "string"
+                },
+                "eventNotifs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.NefEventNotification"
+                    }
+                },
+                "eventsRepInfo": {
+                    "$ref": "#/definitions/common_data.ReportingInformation"
+                },
+                "eventsSubs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.NefEventSubs"
+                    }
+                },
+                "notifId": {
+                    "type": "string"
+                },
+                "notifUri": {
+                    "type": "string"
+                },
+                "subscriptionId": {
+                    "type": "string"
+                },
+                "suppFeat": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.NefEventFilter": {
+            "type": "object",
+            "properties": {
+                "appIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "collAttrs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.CollectiveBehaviourFilter"
+                    }
+                },
+                "locArea": {
+                    "$ref": "#/definitions/models.NetworkAreaInfo"
+                },
+                "tgtUe": {
+                    "$ref": "#/definitions/models.TargetUeIdentification"
+                }
+            }
+        },
+        "models.NefEventNotification": {
+            "type": "object",
+            "properties": {
+                "collBhvrInfs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.CollectiveBehaviourInfo"
+                    }
+                },
+                "congestionInfos": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.UserDataCongestionCollection"
+                    }
+                },
+                "datVolTransTimeInfos": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.DatVolTransTimeCollection"
+                    }
+                },
+                "dispersionInfos": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.DispersionCollection"
+                    }
+                },
+                "event": {
+                    "$ref": "#/definitions/models.NefEvent"
+                },
+                "excepInfos": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.ExceptionInfo"
+                    }
+                },
+                "gnssAssistDataInfo": {
+                    "$ref": "#/definitions/models.GNSSAssistDataInfo"
+                },
+                "msAccActInfos": {
+                    "description": "Deprecated",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.MSAccessActivityCollection"
+                    }
+                },
+                "msAccess": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.MediaStreamingAccessesCollection"
+                    }
+                },
+                "msConsumpInfos": {
+                    "description": "Deprecated",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.MsConsumptionCollection"
+                    }
+                },
+                "msConsumpReports": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.ConsumptionReportingUnitsCollection"
+                    }
+                },
+                "msDynPlyInvInfos": {
+                    "description": "Deprecated",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.MsDynPolicyInvocationCollection"
+                    }
+                },
+                "msDynPlyInvocation": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.DynamicPolicyInvocationsCollection"
+                    }
+                },
+                "msNetAssInvInfos": {
+                    "description": "Deprecated",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.MsNetAssInvocationCollection"
+                    }
+                },
+                "msNetAssistInvocation": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.NetworkAssistanceInvocationsCollection"
+                    }
+                },
+                "msQoeMetrInfos": {
+                    "description": "Deprecated",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.MsQoeMetricsCollection"
+                    }
+                },
+                "msQoeMetrics": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.QoEMetricsCollection"
+                    }
+                },
+                "perfDataInfos": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.PerformanceDataInfo"
+                    }
+                },
+                "svcExprcInfos": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.ServiceExperienceInfo"
+                    }
+                },
+                "timeStamp": {
+                    "type": "string"
+                },
+                "ueCommInfos": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.UeCommunicationInfo"
+                    }
+                },
+                "ueMobilityInfos": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.UeMobilityInfo"
+                    }
+                }
+            }
+        },
+        "models.NefEventSubs": {
+            "type": "object",
+            "properties": {
+                "event": {
+                    "$ref": "#/definitions/models.NefEvent"
+                },
+                "eventFilter": {
+                    "$ref": "#/definitions/models.NefEventFilter"
+                },
+                "eventRepInfo": {
+                    "$ref": "#/definitions/common_data.ReportingInformation"
+                }
+            }
+        },
+        "models.NetworkAreaInfo": {
+            "type": "object",
+            "properties": {
+                "ecgis": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common_data.Ecgi"
+                    }
+                },
+                "gRanNodeIds": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common_data.GlobalRanNodeId"
+                    }
+                },
+                "nrCgis": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common_data.Ncgi"
+                    }
+                },
+                "tais": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common_data.Tai"
+                    }
+                }
+            }
+        },
+        "models.NetworkAssistanceInvocationsCollection": {
+            "type": "object",
+            "properties": {
+                "invocationType": {
+                    "description": "Example: Invocations []NetworkAssistanceInvocation `json:\"invocations\"`",
+                    "type": "string"
+                }
+            }
+        },
+        "models.PerformanceData": {
+            "type": "object",
+            "properties": {
+                "perfMetric": {
+                    "description": "e.g., \"LATENCY\", \"THROUGHPUT\"",
+                    "type": "string"
+                },
+                "perfValue": {
+                    "type": "number"
+                }
+            }
+        },
+        "models.PerformanceDataInfo": {
+            "type": "object",
+            "properties": {
+                "appId": {
+                    "type": "string"
+                },
+                "appLocs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "asAddr": {
+                    "$ref": "#/definitions/models.AddrFqdn"
+                },
+                "ipTrafficFilter": {
+                    "$ref": "#/definitions/models.FlowInfo"
+                },
+                "perfData": {
+                    "$ref": "#/definitions/models.PerformanceData"
+                },
+                "timeStamp": {
+                    "type": "string"
+                },
+                "ueIpAddr": {
+                    "$ref": "#/definitions/common_data.IpAddr"
+                },
+                "userLoc": {
+                    "$ref": "#/definitions/common_data.UserLocation"
+                }
+            }
+        },
+        "models.PfdContent": {
+            "type": "object",
+            "properties": {
+                "dnProtocol": {
+                    "type": "string"
+                },
+                "domainNames": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "flowDescriptions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "pfdId": {
+                    "type": "string"
+                },
+                "sourceNfType": {
+                    "type": "string"
+                },
+                "urls": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "models.PfdDataForApp": {
+            "type": "object",
+            "properties": {
+                "applicationId": {
+                    "type": "string"
+                },
+                "cachingTime": {
+                    "type": "string"
+                },
+                "cachingTimer": {
+                    "type": "integer"
+                },
+                "partialFlag": {
+                    "type": "boolean"
+                },
+                "pfdTimestamp": {
+                    "type": "string"
+                },
+                "pfds": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.PfdContent"
+                    }
+                },
+                "supportedFeatures": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.PfdSubscription": {
+            "type": "object",
+            "properties": {
+                "applicationIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "notifyUri": {
+                    "type": "string"
+                },
+                "supportedFeatures": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.PfdUpdateReq": {
+            "type": "object",
+            "properties": {
+                "externalGroupIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "externalId": {
+                    "type": "string"
+                },
+                "notificationUri": {
+                    "type": "string"
+                },
+                "pfdDatas": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.PfdDataForApp"
+                    }
+                }
+            }
+        },
+        "models.QoEMetricsCollection": {
+            "type": "object",
+            "properties": {
+                "metrics": {
+                    "description": "This would typically contain an array of actual QoE metric records.\nExample: Records []QoeMetricRecord `json:\"records\"`",
+                    "type": "string"
+                }
+            }
+        },
+        "models.RefToBinaryData": {
+            "type": "object",
+            "properties": {
+                "contentId": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.ReleaseCause": {
+            "type": "string",
+            "enum": [
+                "PDU_SESSION_RELEASED"
+            ],
+            "x-enum-varnames": [
+                "PduSessionReleased"
+            ]
+        },
+        "models.RouteInfo": {
+            "type": "object",
+            "properties": {
+                "amfId": {
+                    "description": "AMF identifier.",
+                    "type": "string"
+                },
+                "destinationTrafficRoute": {
+                    "description": "Destination traffic route.",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/common_data.TrafficRoute"
+                        }
+                    ]
+                },
+                "dnais": {
+                    "description": "List of DNAIs.",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "dnn": {
+                    "description": "DNN.",
+                    "type": "string"
+                },
+                "fqdn": {
+                    "description": "Fully Qualified Domain Name.",
+                    "type": "string"
+                },
+                "ipv4Addr": {
+                    "description": "IPv4 Address.",
+                    "type": "string"
+                },
+                "ipv6Addr": {
+                    "description": "IPv6 Address.",
+                    "type": "string"
+                },
+                "pcfId": {
+                    "description": "PCF identifier.",
+                    "type": "string"
+                },
+                "pduSessId": {
+                    "description": "PDU Session ID.",
+                    "type": "string"
+                },
+                "portNumber": {
+                    "description": "Port number.",
+                    "type": "integer"
+                },
+                "smfId": {
+                    "description": "SMF identifier.",
+                    "type": "string"
+                },
+                "snssai": {
+                    "description": "S-NSSAI.",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/common_data.Snssai"
+                        }
+                    ]
+                },
+                "sourceTrafficRoute": {
+                    "description": "Source traffic route.",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/common_data.TrafficRoute"
+                        }
+                    ]
+                },
+                "supportedFeatures": {
+                    "description": "Indicates the supported features of the route information.",
+                    "type": "string"
+                },
+                "upfId": {
+                    "description": "UPF identifier.",
+                    "type": "string"
+                }
+            }
+        },
+        "models.ServiceExperienceInfo": {
+            "type": "object",
+            "properties": {
+                "appId": {
+                    "type": "string"
+                },
+                "contrWeights": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "supis": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "svcExpPerFlows": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.ServiceExperienceInfoPerFlow"
+                    }
+                }
+            }
+        },
+        "models.ServiceExperienceInfoPerFlow": {
+            "type": "object",
+            "properties": {
+                "flowId": {
+                    "type": "integer"
+                },
+                "rxBytes": {
+                    "type": "integer"
+                },
+                "svcExp": {
+                    "description": "Service experience value",
+                    "type": "number"
+                },
+                "svcIpAddr": {
+                    "$ref": "#/definitions/common_data.IpAddr"
+                },
+                "txBytes": {
+                    "type": "integer"
+                },
+                "ueIpAddr": {
+                    "$ref": "#/definitions/common_data.IpAddr"
+                }
+            }
+        },
+        "models.SmContext": {
+            "type": "object",
+            "properties": {
+                "amfId": {
+                    "type": "string"
+                },
+                "createdAt": {
+                    "type": "string"
+                },
+                "dlNiddEndPoint": {
+                    "description": "Additional fields for mock data",
+                    "type": "string"
+                },
+                "dnn": {
+                    "type": "string"
+                },
+                "notificationUri": {
+                    "type": "string"
+                },
+                "pduSessionId": {
+                    "type": "integer"
+                },
+                "pduSessionType": {
+                    "type": "string"
+                },
+                "smContextConfig": {
+                    "type": "string"
+                },
+                "smContextId": {
+                    "type": "string"
+                },
+                "smfId": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.SmContextConfiguration": {
+            "type": "object",
+            "properties": {
+                "servPlmnDataRateCtl": {
+                    "type": "integer"
+                },
+                "smalDataRateControl": {
+                    "$ref": "#/definitions/models.SmallDataRateControl"
+                },
+                "smallDataRateStatus": {
+                    "$ref": "#/definitions/models.SmallDataRateStatus"
+                }
+            }
+        },
+        "models.SmContextCreateReqData": {
+            "type": "object",
+            "properties": {
+                "amfId": {
+                    "type": "string"
+                },
+                "dnn": {
+                    "type": "string"
+                },
+                "notificationUri": {
+                    "type": "string"
+                },
+                "pduSessionId": {
+                    "type": "integer"
+                },
+                "pduSessionType": {
+                    "type": "string"
+                },
+                "smfId": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.SmContextReleaseData": {
+            "type": "object",
+            "properties": {
+                "cause": {
+                    "$ref": "#/definitions/models.ReleaseCause"
+                }
+            }
+        },
+        "models.SmContextUpdateData": {
+            "type": "object",
+            "properties": {
+                "dlNiddEndPoint": {
+                    "type": "string"
+                },
+                "notificationUri": {
+                    "type": "string"
+                },
+                "smContextConfig": {
+                    "$ref": "#/definitions/models.SmContextConfiguration"
+                }
+            }
+        },
+        "models.SmallDataRateControl": {
+            "type": "object",
+            "properties": {
+                "maxAdditionalPacketRateDl": {
+                    "type": "integer"
+                },
+                "maxAdditionalPacketRateUl": {
+                    "type": "integer"
+                },
+                "maxPacketRateDl": {
+                    "type": "integer"
+                },
+                "maxPacketRateUl": {
+                    "type": "integer"
+                },
+                "timeUnit": {
+                    "$ref": "#/definitions/models.SmallDataRateControlTimeUnit"
+                }
+            }
+        },
+        "models.SmallDataRateControlTimeUnit": {
+            "type": "string",
+            "enum": [
+                "MINUTE",
+                "HOUR",
+                "DAY",
+                "WEEK",
+                "6MINUTES"
+            ],
+            "x-enum-varnames": [
+                "Minute",
+                "Hour",
+                "Day",
+                "Week",
+                "SixMinutes"
+            ]
+        },
+        "models.SmallDataRateStatus": {
+            "type": "object",
+            "properties": {
+                "remainPacketsDl": {
+                    "type": "integer"
+                },
+                "remainPacketsUl": {
+                    "type": "integer"
+                },
+                "validityTime": {
+                    "type": "integer"
+                }
+            }
+        },
+        "models.SmsDeliveryData": {
+            "type": "object",
+            "properties": {
+                "cause": {
+                    "type": "string"
+                },
+                "deliveryStatus": {
+                    "description": "The OpenAPI spec refers to a schema from 'TS29577_Nipsmgw_SMService.yaml'.\nThis is a simplified model based on typical delivery reports.",
+                    "type": "string"
+                }
+            }
+        },
+        "models.Snssai": {
+            "type": "object",
+            "properties": {
+                "sd": {
+                    "type": "string"
+                },
+                "sst": {
+                    "type": "integer"
+                }
+            }
+        },
+        "models.TargetUeIdentification": {
+            "type": "object",
+            "properties": {
+                "anyUeId": {
+                    "description": "Default is false",
+                    "type": "boolean"
+                },
+                "interGroupIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "supis": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "ueIpAddr": {
+                    "$ref": "#/definitions/common_data.IpAddr"
+                }
+            }
+        },
+        "models.TrafficInfluData": {
+            "type": "object",
+            "properties": {
+                "afAppId": {
+                    "description": "String uniquely identifying a NF instance.",
+                    "type": "string"
+                },
+                "appReloc": {
+                    "description": "Indicates whether the AF has allowed the relocation of the application or not.",
+                    "type": "boolean"
+                },
+                "dnn": {
+                    "type": "string"
+                },
+                "ethFlows": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common_data.EthFlowDescription"
+                    }
+                },
+                "imgMtApplicValues": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.PfdDataForApp"
+                    }
+                },
+                "internalGroupIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "ipTrafficFilter": {
+                    "$ref": "#/definitions/common_data.IpTrafficFilter"
+                },
+                "oldPccRuleId": {
+                    "description": "Used to identify the old PCC rule(s) to be removed by the SMF.",
+                    "type": "string"
+                },
+                "snssai": {
+                    "$ref": "#/definitions/common_data.Snssai"
+                },
+                "supis": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "supportedFeatures": {
+                    "description": "Indicates the supported features of the AF for traffic influence.",
+                    "type": "string"
+                },
+                "svcArea": {
+                    "$ref": "#/definitions/common_data.ServiceArea"
+                },
+                "traInfluType": {
+                    "$ref": "#/definitions/models.TrafficInfluenceType"
+                },
+                "trafficRoutes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.RouteInfo"
+                    }
+                },
+                "upPathChgNotifUri": {
+                    "type": "string"
+                },
+                "validAnfTw": {
+                    "description": "Indicates the time window when the traffic influence data is valid for an AF.",
+                    "type": "string"
+                }
+            }
+        },
+        "models.TrafficInfluDataSub": {
+            "type": "object",
+            "properties": {
+                "anyUe": {
+                    "description": "Identifies any UE when setting to \"true\". Default value is \"false\" if omitted.",
+                    "type": "boolean"
+                },
+                "dnns": {
+                    "description": "Each element identifies a DNN.",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "immReports": {
+                    "description": "Immediate report with Traffic Influence Data that match this subscription.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.TrafficInfluData"
+                    }
+                },
+                "internalGroupIds": {
+                    "description": "Each element identifies a group of users.",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "notifCorrId": {
+                    "description": "Notification correlation identifier.",
+                    "type": "string"
+                },
+                "notifUri": {
+                    "type": "string"
+                },
+                "rptInfo": {
+                    "$ref": "#/definitions/common_data.ReportingInformation"
+                },
+                "snssais": {
+                    "description": "Each element identifies a slice.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/common_data.Snssai"
+                    }
+                },
+                "subscriptionId": {
+                    "type": "string"
+                },
+                "supis": {
+                    "description": "Each element identifies the user.",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "supportedFeatures": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.TrafficInfluenceType": {
+            "type": "string",
+            "enum": [
+                "UP_PATH_CHG",
+                "DNAI_CHANGE",
+                "ADD_DEL_FLOWS"
+            ],
+            "x-enum-varnames": [
+                "TrafficInfluenceTypeUpPathChg",
+                "TrafficInfluenceTypeDnaiChange",
+                "TrafficInfluenceTypeAddDelFlows"
+            ]
+        },
+        "models.UeCommunicationInfo": {
+            "type": "object",
+            "properties": {
+                "appId": {
+                    "type": "string"
+                },
+                "comms": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.CommunicationCollection"
+                    }
+                },
+                "interGroupId": {
+                    "type": "string"
+                },
+                "supi": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.UeIdReq": {
+            "type": "object",
+            "properties": {
+                "gpsi": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.UeIdResp": {
+            "type": "object",
+            "properties": {
+                "supi": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.UeMobilityInfo": {
+            "type": "object",
+            "properties": {
+                "appId": {
+                    "type": "string"
+                },
+                "areas": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.NetworkAreaInfo"
+                    }
+                },
+                "supi": {
+                    "type": "string"
+                },
+                "ueTrajs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.UeTrajectoryInfo"
+                    }
+                }
+            }
+        },
+        "models.UeTrajectoryInfo": {
+            "type": "object",
+            "properties": {
+                "location": {
+                    "$ref": "#/definitions/common_data.UserLocation"
+                },
+                "ts": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.UserDataCongestionCollection": {
+            "type": "object",
+            "properties": {
+                "congestionLevel": {
+                    "description": "e.g., \"HIGH\", \"MEDIUM\", \"LOW\"",
+                    "type": "string"
+                },
+                "ueIpAddr": {
+                    "$ref": "#/definitions/common_data.IpAddr"
+                }
+            }
+        }
+    },
+    "securityDefinitions": {
+        "ApiKeyAuth": {
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header"
+        }
+    }
+}

@@ -1,0 +1,2064 @@
+basePath: /
+definitions:
+  common_data.Circle:
+    properties:
+      point:
+        $ref: '#/definitions/common_data.Point'
+      radius:
+        type: number
+    type: object
+  common_data.Condition:
+    properties:
+      conditionType:
+        $ref: '#/definitions/common_data.ConditionNotificationType'
+      eventThreshold:
+        type: integer
+      reportingInterval:
+        type: integer
+      thresholdValue:
+        type: number
+      triggeringCondition:
+        type: string
+    type: object
+  common_data.ConditionNotificationType:
+    enum:
+    - TRIGGERED
+    - PERIODIC
+    - THRESHOLD
+    - EVENT_BASED
+    type: string
+    x-enum-varnames:
+    - ConditionNotificationTypeTriggered
+    - ConditionNotificationTypePeriodic
+    - ConditionNotificationTypeThreshold
+    - ConditionNotificationTypeEventBased
+  common_data.DdnFailureSubscription:
+    properties:
+      dnaiList:
+        items:
+          type: string
+        type: array
+      notificationUri:
+        type: string
+      subscriptionId:
+        type: string
+      supportedFeatures:
+        type: string
+    type: object
+  common_data.Ecgi:
+    properties:
+      eutraCellId:
+        type: string
+      plmnId:
+        $ref: '#/definitions/common_data.PlmnId'
+    type: object
+  common_data.EllipsoidArc:
+    properties:
+      endAngle:
+        type: number
+      innerRadius:
+        type: number
+      outerRadius:
+        type: number
+      point:
+        $ref: '#/definitions/common_data.Point'
+      startAngle:
+        type: number
+    type: object
+  common_data.EthFlowDescription:
+    properties:
+      destMacAddr:
+        type: string
+      ethFlows:
+        description: 'Example: ["0x0800", "0x0806"]'
+        items:
+          type: string
+        type: array
+      ethPduSessInfo:
+        $ref: '#/definitions/common_data.EthPduSessionInfo'
+      ethType:
+        type: string
+      fComponents:
+        items:
+          type: string
+        type: array
+      sourceMacAddr:
+        type: string
+      vlanTags:
+        items:
+          $ref: '#/definitions/common_data.VlanTag'
+        type: array
+    type: object
+  common_data.EthPduSessionInfo:
+    properties:
+      pduSessionId:
+        type: string
+    type: object
+  common_data.EutraLocation:
+    properties:
+      ageOfLocationInformation:
+        type: integer
+      ecgi:
+        $ref: '#/definitions/common_data.Ecgi'
+      tai:
+        $ref: '#/definitions/common_data.Tai'
+    type: object
+  common_data.EventNotificationMode:
+    enum:
+    - DIRECT
+    - DEFERRED
+    - BOTH
+    - NONE
+    type: string
+    x-enum-varnames:
+    - EventNotificationModeDirect
+    - EventNotificationModeDeferred
+    - EventNotificationModeBoth
+    - EventNotificationModeNone
+  common_data.GeraLocation:
+    properties:
+      geranCellId:
+        type: string
+      tai:
+        $ref: '#/definitions/common_data.Tai'
+    type: object
+  common_data.GlobalRanNodeId:
+    properties:
+      nfId:
+        description: NF Instance Identifier
+        type: string
+      plmnId:
+        allOf:
+        - $ref: '#/definitions/common_data.PlmnId'
+        description: Permanent Land Mobile Network Identifier
+      ranNodeId:
+        description: RAN Node Identifier
+        type: string
+    type: object
+  common_data.GroupReportCondition:
+    properties:
+      conditions:
+        items:
+          $ref: '#/definitions/common_data.Condition'
+        type: array
+      eventThreshold:
+        type: integer
+      groupId:
+        type: string
+      notificationMode:
+        $ref: '#/definitions/common_data.EventNotificationMode'
+      notificationTypes:
+        items:
+          $ref: '#/definitions/common_data.NotificationType'
+        type: array
+      reportingInterval:
+        type: integer
+      supportedFeatures:
+        type: string
+    type: object
+  common_data.IpAddr:
+    properties:
+      ipv4Addr:
+        type: string
+      ipv6Addr:
+        type: string
+      ipv6Prefix:
+        type: string
+    type: object
+  common_data.IpFlowDescription:
+    properties:
+      ipTrafficFilter:
+        $ref: '#/definitions/common_data.IpTrafficFilter'
+      packetFilterSet:
+        $ref: '#/definitions/common_data.PacketFilterSet'
+      packetFilterUsage:
+        type: boolean
+    type: object
+  common_data.IpTrafficFilter:
+    properties:
+      destIpAddr:
+        type: string
+      destPort:
+        type: string
+      direction:
+        type: string
+      flowLabel:
+        type: string
+      protol:
+        type: string
+      srcIpAddr:
+        type: string
+      srcPort:
+        type: string
+    type: object
+  common_data.LocationArea5G:
+    properties:
+      eutraCellIdList:
+        items:
+          type: string
+        type: array
+      globalRanNodeIdList:
+        items:
+          $ref: '#/definitions/common_data.GlobalRanNodeId'
+        type: array
+      ncgiList:
+        items:
+          $ref: '#/definitions/common_data.Ncgi'
+        type: array
+    type: object
+  common_data.N3gaLocation:
+    properties:
+      n3IwfId:
+        type: string
+      n3gppTai:
+        $ref: '#/definitions/common_data.Tai'
+      portNumber:
+        type: integer
+      ueIpv4Addr:
+        type: string
+      ueIpv6Addr:
+        type: string
+    type: object
+  common_data.Ncgi:
+    properties:
+      nrCellId:
+        description: NR Cell Identity
+        type: string
+      plmnId:
+        allOf:
+        - $ref: '#/definitions/common_data.PlmnId'
+        description: Permanent Land Mobile Network Identifier
+    type: object
+  common_data.NotificationType:
+    enum:
+    - N1_MESSAGE
+    - N2_INFORMATION
+    - DATA_REPORT
+    - EVENT_TRIGGERED
+    - PERIODIC
+    - THRESHOLD_REACHED
+    - CONDITION_MET
+    type: string
+    x-enum-varnames:
+    - NotificationTypeN1_MESSAGE
+    - NotificationTypeN2_INFORMATION
+    - NotificationTypeDATA_REPORT
+    - NotificationTypeEVENT_TRIGGERED
+    - NotificationTypePERIODIC
+    - NotificationTypeTHRESHOLD_REACHED
+    - NotificationTypeCONDITION_MET
+  common_data.NrLocation:
+    properties:
+      ageOfLocationInformation:
+        type: integer
+      ncgi:
+        $ref: '#/definitions/common_data.Ncgi'
+      tai:
+        $ref: '#/definitions/common_data.Tai'
+    type: object
+  common_data.PacketFilter:
+    properties:
+      direction:
+        type: string
+      identifier:
+        type: integer
+      localAddress:
+        type: string
+      localPort:
+        type: string
+      protocol:
+        type: integer
+      remoteAddress:
+        type: string
+      remotePort:
+        type: string
+    type: object
+  common_data.PacketFilterSet:
+    properties:
+      packetFilterList:
+        items:
+          $ref: '#/definitions/common_data.PacketFilter'
+        type: array
+    type: object
+  common_data.PlmnId:
+    properties:
+      mcc:
+        description: Mobile Country Code
+        type: string
+      mnc:
+        description: Mobile Network Code
+        type: string
+    type: object
+  common_data.Point:
+    properties:
+      lat:
+        type: number
+      lon:
+        type: number
+    type: object
+  common_data.ReportingInformation:
+    properties:
+      conds:
+        $ref: '#/definitions/common_data.Condition'
+      eventSubs:
+        items:
+          type: string
+        type: array
+      evoNotifMethod:
+        $ref: '#/definitions/common_data.EventNotificationMode'
+      groupRepCond:
+        $ref: '#/definitions/common_data.GroupReportCondition'
+      maxReportNbr:
+        type: integer
+      monDur:
+        description: Using common_data.DateTime for date-time format
+        type: string
+      notifType:
+        $ref: '#/definitions/common_data.NotificationType'
+      notificationUri:
+        type: string
+      recurReports:
+        type: boolean
+      repPeriod:
+        type: integer
+      samplePer:
+        type: integer
+    type: object
+  common_data.ServiceArea:
+    properties:
+      locationArea:
+        $ref: '#/definitions/common_data.LocationArea5G'
+      plmnId:
+        $ref: '#/definitions/common_data.PlmnId'
+    type: object
+  common_data.Snssai:
+    properties:
+      sd:
+        type: string
+      sst:
+        type: integer
+    type: object
+  common_data.Tai:
+    properties:
+      dcnr:
+        description: DCNR (Dual Connectivity with New Radio) supported indication
+        type: boolean
+      nid:
+        description: Network Identifier
+        type: string
+      plmnId:
+        allOf:
+        - $ref: '#/definitions/common_data.PlmnId'
+        description: Permanent Land Mobile Network Identifier
+      tac:
+        description: Tracking Area Code
+        type: string
+    type: object
+  common_data.TrafficRoute:
+    properties:
+      dnai:
+        type: string
+      ipv4Addr:
+        type: string
+      ipv6Addr:
+        type: string
+      macAddr48:
+        type: string
+      portNumber:
+        type: integer
+      uri:
+        type: string
+    type: object
+  common_data.UserLocation:
+    properties:
+      eutraLocation:
+        $ref: '#/definitions/common_data.EutraLocation'
+      geraLocation:
+        $ref: '#/definitions/common_data.GeraLocation'
+      n3gaLocation:
+        $ref: '#/definitions/common_data.N3gaLocation'
+      nrLocation:
+        $ref: '#/definitions/common_data.NrLocation'
+      utraLocation:
+        $ref: '#/definitions/common_data.UtraLocation'
+    type: object
+  common_data.UtraLocation:
+    properties:
+      tai:
+        $ref: '#/definitions/common_data.Tai'
+      utraCellId:
+        type: string
+    type: object
+  common_data.VlanTag:
+    properties:
+      cfi:
+        type: integer
+      pcp:
+        type: integer
+      vlanId:
+        type: integer
+    type: object
+  controllers.LoginRequest:
+    properties:
+      password:
+        type: string
+      username:
+        type: string
+    required:
+    - password
+    - username
+    type: object
+  gin.H:
+    additionalProperties: {}
+    type: object
+  models.AddrFqdn:
+    properties:
+      fqdn:
+        type: string
+      port:
+        type: integer
+    type: object
+  models.CollectiveBehaviourFilter:
+    properties:
+      collectiveAttribute:
+        description: e.g., "URBAN", "RURAL"
+        type: string
+      dataProcessingType:
+        description: e.g., "AGGREGATION"
+        type: string
+    type: object
+  models.CollectiveBehaviourInfo:
+    properties:
+      behavior:
+        description: e.g., "NORMAL", "ABNORMAL"
+        type: string
+      collBhvId:
+        type: string
+    type: object
+  models.CommunicationCollection:
+    properties:
+      commDuration:
+        type: integer
+      commType:
+        description: e.g., "SESSION", "TRANSACTION"
+        type: string
+    type: object
+  models.ConsumptionReportingUnitsCollection:
+    properties:
+      unit:
+        description: |-
+          This would likely have fields related to consumption reports.
+          Example: BytesConsumed int64 `json:"bytesConsumed,omitempty"`
+          This often references `TS26512_CommonData.yaml#/components/schemas/ConsumptionReport`
+          For now, it's a placeholder struct.
+        type: string
+    type: object
+  models.DatVolTransTimeCollection:
+    properties:
+      avgTransferTime:
+        type: integer
+    type: object
+  models.DeliverReqData:
+    properties:
+      data:
+        $ref: '#/definitions/models.RefToBinaryData'
+    type: object
+  models.DispersionCollection:
+    properties:
+      dispersion:
+        description: e.g., "HIGH", "LOW"
+        type: string
+      networkArea:
+        $ref: '#/definitions/models.NetworkAreaInfo'
+      trafficType:
+        description: e.g., "UL", "DL"
+        type: string
+    type: object
+  models.DnaiInformation:
+    properties:
+      easIpAddress:
+        description: Simplified for this example.
+        items:
+          type: string
+        type: array
+    type: object
+  models.DnaiMapSub:
+    properties:
+      dnai:
+        type: string
+      notifCorrId:
+        type: string
+      notifUri:
+        type: string
+      subscriptionId:
+        type: string
+      suci:
+        type: string
+    type: object
+  models.DnnSnssaiInformation:
+    properties:
+      dnn:
+        type: string
+      snssai:
+        $ref: '#/definitions/models.Snssai'
+    type: object
+  models.DynamicPolicyInvocationsCollection:
+    properties:
+      policyAction:
+        description: 'Example: Invocations []DynamicPolicyInvocation `json:"invocations"`'
+        type: string
+    type: object
+  models.EasDeployInfoData:
+    properties:
+      appId:
+        type: string
+      dnaiInfos:
+        additionalProperties:
+          $ref: '#/definitions/models.DnaiInformation'
+        type: object
+      dnn:
+        type: string
+      fqdnPatternList:
+        items:
+          $ref: '#/definitions/models.FqdnPatternMatchingRule'
+        type: array
+      internalGroupId:
+        type: string
+      snssai:
+        $ref: '#/definitions/models.Snssai'
+      targetAfId:
+        type: string
+    type: object
+  models.EasDeploySubData:
+    properties:
+      appId:
+        type: string
+      dnnSnssaiInfos:
+        items:
+          $ref: '#/definitions/models.DnnSnssaiInformation'
+        type: array
+      eventId:
+        $ref: '#/definitions/models.EasEvent'
+      eventsNotifs:
+        items:
+          $ref: '#/definitions/models.EasDeployInfoData'
+        type: array
+      immRep:
+        type: boolean
+      interGroupId:
+        type: string
+      notifId:
+        type: string
+      notifUri:
+        type: string
+      subscriptionId:
+        type: string
+    type: object
+  models.EasEvent:
+    enum:
+    - EAS_INFO_CHG
+    type: string
+    x-enum-varnames:
+    - EasInfoChg
+  models.ErrorResponse:
+    properties:
+      error:
+        example: Invalid request body
+        type: string
+    type: object
+  models.ExceptionInfo:
+    properties:
+      ddnFailureSubs:
+        $ref: '#/definitions/common_data.DdnFailureSubscription'
+      expId:
+        type: string
+      expType:
+        description: e.g., "DDN_FAILURE"
+        type: string
+    type: object
+  models.FlowInfo:
+    properties:
+      ethFlows:
+        items:
+          $ref: '#/definitions/common_data.EthFlowDescription'
+        type: array
+      flowId:
+        description: |-
+          This struct is part of a larger `Flow` type in TS29122.
+          For simplicity, here we include basic fields if any.
+        type: integer
+      ipFlows:
+        items:
+          $ref: '#/definitions/common_data.IpFlowDescription'
+        type: array
+      packetFilterSet:
+        $ref: '#/definitions/common_data.PacketFilterSet'
+    type: object
+  models.FqdnPatternMatchingRule:
+    properties:
+      pattern:
+        type: string
+    type: object
+  models.GNSSAssistDataInfo:
+    properties:
+      gnssAssistData:
+        type: string
+      servArea:
+        $ref: '#/definitions/models.GNSSServArea'
+      sourceInfo:
+        $ref: '#/definitions/models.GeographicalCoordinates'
+    type: object
+  models.GNSSServArea:
+    properties:
+      geographicalArea:
+        $ref: '#/definitions/models.GeographicArea'
+      taiList:
+        items:
+          $ref: '#/definitions/common_data.Tai'
+        type: array
+    type: object
+  models.GeographicArea:
+    properties:
+      circle:
+        $ref: '#/definitions/common_data.Circle'
+      ellipses:
+        items:
+          $ref: '#/definitions/common_data.EllipsoidArc'
+        type: array
+      polygons:
+        items:
+          items:
+            $ref: '#/definitions/common_data.Point'
+          type: array
+        type: array
+    type: object
+  models.GeographicalCoordinates:
+    properties:
+      lat:
+        type: number
+      lon:
+        type: number
+    type: object
+  models.MSAccessActivityCollection:
+    properties:
+      accessType:
+        type: string
+    type: object
+  models.MediaStreamingAccessEvent:
+    properties:
+      correlationId:
+        type: string
+      mediaStreamingAccess:
+        description: |-
+          MediaStreamingAccess (from TS26512_CommonData.yaml#/components/schemas/MediaStreamingAccess)
+          Example: AccessType string `json:"accessType,omitempty"`
+          Placeholder for the referenced schema
+        type: string
+      recordingOrder:
+        type: integer
+      timestamp:
+        type: string
+    type: object
+  models.MediaStreamingAccessesCollection:
+    properties:
+      collectionTimestamp:
+        type: string
+      endTimestamp:
+        type: string
+      records:
+        items:
+          $ref: '#/definitions/models.MediaStreamingAccessEvent'
+        type: array
+      sampleCount:
+        type: integer
+      startTimestamp:
+        type: string
+      streamingDirection:
+        description: '"UL", "DL", "BIDIRECTIONAL"'
+        type: string
+      summarisations:
+        description: This is an array of unspecified objects
+        items: {}
+        type: array
+    type: object
+  models.MsConsumptionCollection:
+    properties:
+      consumedBytes:
+        type: integer
+    type: object
+  models.MsDynPolicyInvocationCollection:
+    properties:
+      policyAction:
+        type: string
+    type: object
+  models.MsNetAssInvocationCollection:
+    properties:
+      invocationType:
+        type: string
+    type: object
+  models.MsQoeMetricsCollection:
+    properties:
+      qoeMetric:
+        type: string
+    type: object
+  models.NefEvent:
+    enum:
+    - SVC_EXPERIENCE
+    - UE_MOBILITY
+    - UE_COMM
+    - EXCEPTIONS
+    - USER_DATA_CONGESTION
+    - PERF_DATA
+    - DISPERSION
+    - COLLECTIVE_BEHAVIOUR
+    - MS_QOE_METRICS
+    - MS_CONSUMPTION
+    - MS_NET_ASSIST_INVOCATION
+    - MS_DYN_POLICY_INVOCATION
+    - MS_ACCESS_ACTIVITY
+    - GNSS_ASSISTANCE_DATA
+    - DATA_VOLUME_TRANSFER_TIME
+    type: string
+    x-enum-varnames:
+    - NefEventSvcExperience
+    - NefEventUeMobility
+    - NefEventUeComm
+    - NefEventExceptions
+    - NefEventUserDataCongestion
+    - NefEventPerfData
+    - NefEventDispersion
+    - NefEventCollectiveBehaviour
+    - NefEventMsQoeMetrics
+    - NefEventMsConsumption
+    - NefEventMsNetAssistInvocation
+    - NefEventMsDynPolicyInvocation
+    - NefEventMsAccessActivity
+    - NefEventGnssAssistanceData
+    - NefEventDataVolumeTransferTime
+  models.NefEventExposureSubsc:
+    properties:
+      dataAccProfId:
+        type: string
+      eventNotifs:
+        items:
+          $ref: '#/definitions/models.NefEventNotification'
+        type: array
+      eventsRepInfo:
+        $ref: '#/definitions/common_data.ReportingInformation'
+      eventsSubs:
+        items:
+          $ref: '#/definitions/models.NefEventSubs'
+        type: array
+      notifId:
+        type: string
+      notifUri:
+        type: string
+      subscriptionId:
+        type: string
+      suppFeat:
+        type: string
+    type: object
+  models.NefEventFilter:
+    properties:
+      appIds:
+        items:
+          type: string
+        type: array
+      collAttrs:
+        items:
+          $ref: '#/definitions/models.CollectiveBehaviourFilter'
+        type: array
+      locArea:
+        $ref: '#/definitions/models.NetworkAreaInfo'
+      tgtUe:
+        $ref: '#/definitions/models.TargetUeIdentification'
+    type: object
+  models.NefEventNotification:
+    properties:
+      collBhvrInfs:
+        items:
+          $ref: '#/definitions/models.CollectiveBehaviourInfo'
+        type: array
+      congestionInfos:
+        items:
+          $ref: '#/definitions/models.UserDataCongestionCollection'
+        type: array
+      datVolTransTimeInfos:
+        items:
+          $ref: '#/definitions/models.DatVolTransTimeCollection'
+        type: array
+      dispersionInfos:
+        items:
+          $ref: '#/definitions/models.DispersionCollection'
+        type: array
+      event:
+        $ref: '#/definitions/models.NefEvent'
+      excepInfos:
+        items:
+          $ref: '#/definitions/models.ExceptionInfo'
+        type: array
+      gnssAssistDataInfo:
+        $ref: '#/definitions/models.GNSSAssistDataInfo'
+      msAccActInfos:
+        description: Deprecated
+        items:
+          $ref: '#/definitions/models.MSAccessActivityCollection'
+        type: array
+      msAccess:
+        items:
+          $ref: '#/definitions/models.MediaStreamingAccessesCollection'
+        type: array
+      msConsumpInfos:
+        description: Deprecated
+        items:
+          $ref: '#/definitions/models.MsConsumptionCollection'
+        type: array
+      msConsumpReports:
+        items:
+          $ref: '#/definitions/models.ConsumptionReportingUnitsCollection'
+        type: array
+      msDynPlyInvInfos:
+        description: Deprecated
+        items:
+          $ref: '#/definitions/models.MsDynPolicyInvocationCollection'
+        type: array
+      msDynPlyInvocation:
+        items:
+          $ref: '#/definitions/models.DynamicPolicyInvocationsCollection'
+        type: array
+      msNetAssInvInfos:
+        description: Deprecated
+        items:
+          $ref: '#/definitions/models.MsNetAssInvocationCollection'
+        type: array
+      msNetAssistInvocation:
+        items:
+          $ref: '#/definitions/models.NetworkAssistanceInvocationsCollection'
+        type: array
+      msQoeMetrInfos:
+        description: Deprecated
+        items:
+          $ref: '#/definitions/models.MsQoeMetricsCollection'
+        type: array
+      msQoeMetrics:
+        items:
+          $ref: '#/definitions/models.QoEMetricsCollection'
+        type: array
+      perfDataInfos:
+        items:
+          $ref: '#/definitions/models.PerformanceDataInfo'
+        type: array
+      svcExprcInfos:
+        items:
+          $ref: '#/definitions/models.ServiceExperienceInfo'
+        type: array
+      timeStamp:
+        type: string
+      ueCommInfos:
+        items:
+          $ref: '#/definitions/models.UeCommunicationInfo'
+        type: array
+      ueMobilityInfos:
+        items:
+          $ref: '#/definitions/models.UeMobilityInfo'
+        type: array
+    type: object
+  models.NefEventSubs:
+    properties:
+      event:
+        $ref: '#/definitions/models.NefEvent'
+      eventFilter:
+        $ref: '#/definitions/models.NefEventFilter'
+      eventRepInfo:
+        $ref: '#/definitions/common_data.ReportingInformation'
+    type: object
+  models.NetworkAreaInfo:
+    properties:
+      ecgis:
+        items:
+          $ref: '#/definitions/common_data.Ecgi'
+        type: array
+      gRanNodeIds:
+        items:
+          $ref: '#/definitions/common_data.GlobalRanNodeId'
+        type: array
+      nrCgis:
+        items:
+          $ref: '#/definitions/common_data.Ncgi'
+        type: array
+      tais:
+        items:
+          $ref: '#/definitions/common_data.Tai'
+        type: array
+    type: object
+  models.NetworkAssistanceInvocationsCollection:
+    properties:
+      invocationType:
+        description: 'Example: Invocations []NetworkAssistanceInvocation `json:"invocations"`'
+        type: string
+    type: object
+  models.PerformanceData:
+    properties:
+      perfMetric:
+        description: e.g., "LATENCY", "THROUGHPUT"
+        type: string
+      perfValue:
+        type: number
+    type: object
+  models.PerformanceDataInfo:
+    properties:
+      appId:
+        type: string
+      appLocs:
+        items:
+          type: string
+        type: array
+      asAddr:
+        $ref: '#/definitions/models.AddrFqdn'
+      ipTrafficFilter:
+        $ref: '#/definitions/models.FlowInfo'
+      perfData:
+        $ref: '#/definitions/models.PerformanceData'
+      timeStamp:
+        type: string
+      ueIpAddr:
+        $ref: '#/definitions/common_data.IpAddr'
+      userLoc:
+        $ref: '#/definitions/common_data.UserLocation'
+    type: object
+  models.PfdContent:
+    properties:
+      dnProtocol:
+        type: string
+      domainNames:
+        items:
+          type: string
+        type: array
+      flowDescriptions:
+        items:
+          type: string
+        type: array
+      pfdId:
+        type: string
+      sourceNfType:
+        type: string
+      urls:
+        items:
+          type: string
+        type: array
+    type: object
+  models.PfdDataForApp:
+    properties:
+      applicationId:
+        type: string
+      cachingTime:
+        type: string
+      cachingTimer:
+        type: integer
+      partialFlag:
+        type: boolean
+      pfdTimestamp:
+        type: string
+      pfds:
+        items:
+          $ref: '#/definitions/models.PfdContent'
+        type: array
+      supportedFeatures:
+        type: string
+    type: object
+  models.PfdSubscription:
+    properties:
+      applicationIds:
+        items:
+          type: string
+        type: array
+      notifyUri:
+        type: string
+      supportedFeatures:
+        type: string
+    type: object
+  models.PfdUpdateReq:
+    properties:
+      externalGroupIds:
+        items:
+          type: string
+        type: array
+      externalId:
+        type: string
+      notificationUri:
+        type: string
+      pfdDatas:
+        items:
+          $ref: '#/definitions/models.PfdDataForApp'
+        type: array
+    type: object
+  models.QoEMetricsCollection:
+    properties:
+      metrics:
+        description: |-
+          This would typically contain an array of actual QoE metric records.
+          Example: Records []QoeMetricRecord `json:"records"`
+        type: string
+    type: object
+  models.RefToBinaryData:
+    properties:
+      contentId:
+        type: string
+    type: object
+  models.ReleaseCause:
+    enum:
+    - PDU_SESSION_RELEASED
+    type: string
+    x-enum-varnames:
+    - PduSessionReleased
+  models.RouteInfo:
+    properties:
+      amfId:
+        description: AMF identifier.
+        type: string
+      destinationTrafficRoute:
+        allOf:
+        - $ref: '#/definitions/common_data.TrafficRoute'
+        description: Destination traffic route.
+      dnais:
+        description: List of DNAIs.
+        items:
+          type: string
+        type: array
+      dnn:
+        description: DNN.
+        type: string
+      fqdn:
+        description: Fully Qualified Domain Name.
+        type: string
+      ipv4Addr:
+        description: IPv4 Address.
+        type: string
+      ipv6Addr:
+        description: IPv6 Address.
+        type: string
+      pcfId:
+        description: PCF identifier.
+        type: string
+      pduSessId:
+        description: PDU Session ID.
+        type: string
+      portNumber:
+        description: Port number.
+        type: integer
+      smfId:
+        description: SMF identifier.
+        type: string
+      snssai:
+        allOf:
+        - $ref: '#/definitions/common_data.Snssai'
+        description: S-NSSAI.
+      sourceTrafficRoute:
+        allOf:
+        - $ref: '#/definitions/common_data.TrafficRoute'
+        description: Source traffic route.
+      supportedFeatures:
+        description: Indicates the supported features of the route information.
+        type: string
+      upfId:
+        description: UPF identifier.
+        type: string
+    type: object
+  models.ServiceExperienceInfo:
+    properties:
+      appId:
+        type: string
+      contrWeights:
+        items:
+          type: integer
+        type: array
+      supis:
+        items:
+          type: string
+        type: array
+      svcExpPerFlows:
+        items:
+          $ref: '#/definitions/models.ServiceExperienceInfoPerFlow'
+        type: array
+    type: object
+  models.ServiceExperienceInfoPerFlow:
+    properties:
+      flowId:
+        type: integer
+      rxBytes:
+        type: integer
+      svcExp:
+        description: Service experience value
+        type: number
+      svcIpAddr:
+        $ref: '#/definitions/common_data.IpAddr'
+      txBytes:
+        type: integer
+      ueIpAddr:
+        $ref: '#/definitions/common_data.IpAddr'
+    type: object
+  models.SmContext:
+    properties:
+      amfId:
+        type: string
+      createdAt:
+        type: string
+      dlNiddEndPoint:
+        description: Additional fields for mock data
+        type: string
+      dnn:
+        type: string
+      notificationUri:
+        type: string
+      pduSessionId:
+        type: integer
+      pduSessionType:
+        type: string
+      smContextConfig:
+        type: string
+      smContextId:
+        type: string
+      smfId:
+        type: string
+    type: object
+  models.SmContextConfiguration:
+    properties:
+      servPlmnDataRateCtl:
+        type: integer
+      smalDataRateControl:
+        $ref: '#/definitions/models.SmallDataRateControl'
+      smallDataRateStatus:
+        $ref: '#/definitions/models.SmallDataRateStatus'
+    type: object
+  models.SmContextCreateReqData:
+    properties:
+      amfId:
+        type: string
+      dnn:
+        type: string
+      notificationUri:
+        type: string
+      pduSessionId:
+        type: integer
+      pduSessionType:
+        type: string
+      smfId:
+        type: string
+    type: object
+  models.SmContextReleaseData:
+    properties:
+      cause:
+        $ref: '#/definitions/models.ReleaseCause'
+    type: object
+  models.SmContextUpdateData:
+    properties:
+      dlNiddEndPoint:
+        type: string
+      notificationUri:
+        type: string
+      smContextConfig:
+        $ref: '#/definitions/models.SmContextConfiguration'
+    type: object
+  models.SmallDataRateControl:
+    properties:
+      maxAdditionalPacketRateDl:
+        type: integer
+      maxAdditionalPacketRateUl:
+        type: integer
+      maxPacketRateDl:
+        type: integer
+      maxPacketRateUl:
+        type: integer
+      timeUnit:
+        $ref: '#/definitions/models.SmallDataRateControlTimeUnit'
+    type: object
+  models.SmallDataRateControlTimeUnit:
+    enum:
+    - MINUTE
+    - HOUR
+    - DAY
+    - WEEK
+    - 6MINUTES
+    type: string
+    x-enum-varnames:
+    - Minute
+    - Hour
+    - Day
+    - Week
+    - SixMinutes
+  models.SmallDataRateStatus:
+    properties:
+      remainPacketsDl:
+        type: integer
+      remainPacketsUl:
+        type: integer
+      validityTime:
+        type: integer
+    type: object
+  models.SmsDeliveryData:
+    properties:
+      cause:
+        type: string
+      deliveryStatus:
+        description: |-
+          The OpenAPI spec refers to a schema from 'TS29577_Nipsmgw_SMService.yaml'.
+          This is a simplified model based on typical delivery reports.
+        type: string
+    type: object
+  models.Snssai:
+    properties:
+      sd:
+        type: string
+      sst:
+        type: integer
+    type: object
+  models.TargetUeIdentification:
+    properties:
+      anyUeId:
+        description: Default is false
+        type: boolean
+      interGroupIds:
+        items:
+          type: string
+        type: array
+      supis:
+        items:
+          type: string
+        type: array
+      ueIpAddr:
+        $ref: '#/definitions/common_data.IpAddr'
+    type: object
+  models.TrafficInfluData:
+    properties:
+      afAppId:
+        description: String uniquely identifying a NF instance.
+        type: string
+      appReloc:
+        description: Indicates whether the AF has allowed the relocation of the application
+          or not.
+        type: boolean
+      dnn:
+        type: string
+      ethFlows:
+        items:
+          $ref: '#/definitions/common_data.EthFlowDescription'
+        type: array
+      imgMtApplicValues:
+        items:
+          $ref: '#/definitions/models.PfdDataForApp'
+        type: array
+      internalGroupIds:
+        items:
+          type: string
+        type: array
+      ipTrafficFilter:
+        $ref: '#/definitions/common_data.IpTrafficFilter'
+      oldPccRuleId:
+        description: Used to identify the old PCC rule(s) to be removed by the SMF.
+        type: string
+      snssai:
+        $ref: '#/definitions/common_data.Snssai'
+      supis:
+        items:
+          type: string
+        type: array
+      supportedFeatures:
+        description: Indicates the supported features of the AF for traffic influence.
+        type: string
+      svcArea:
+        $ref: '#/definitions/common_data.ServiceArea'
+      traInfluType:
+        $ref: '#/definitions/models.TrafficInfluenceType'
+      trafficRoutes:
+        items:
+          $ref: '#/definitions/models.RouteInfo'
+        type: array
+      upPathChgNotifUri:
+        type: string
+      validAnfTw:
+        description: Indicates the time window when the traffic influence data is
+          valid for an AF.
+        type: string
+    type: object
+  models.TrafficInfluDataSub:
+    properties:
+      anyUe:
+        description: Identifies any UE when setting to "true". Default value is "false"
+          if omitted.
+        type: boolean
+      dnns:
+        description: Each element identifies a DNN.
+        items:
+          type: string
+        type: array
+      immReports:
+        description: Immediate report with Traffic Influence Data that match this
+          subscription.
+        items:
+          $ref: '#/definitions/models.TrafficInfluData'
+        type: array
+      internalGroupIds:
+        description: Each element identifies a group of users.
+        items:
+          type: string
+        type: array
+      notifCorrId:
+        description: Notification correlation identifier.
+        type: string
+      notifUri:
+        type: string
+      rptInfo:
+        $ref: '#/definitions/common_data.ReportingInformation'
+      snssais:
+        description: Each element identifies a slice.
+        items:
+          $ref: '#/definitions/common_data.Snssai'
+        type: array
+      subscriptionId:
+        type: string
+      supis:
+        description: Each element identifies the user.
+        items:
+          type: string
+        type: array
+      supportedFeatures:
+        type: string
+    type: object
+  models.TrafficInfluenceType:
+    enum:
+    - UP_PATH_CHG
+    - DNAI_CHANGE
+    - ADD_DEL_FLOWS
+    type: string
+    x-enum-varnames:
+    - TrafficInfluenceTypeUpPathChg
+    - TrafficInfluenceTypeDnaiChange
+    - TrafficInfluenceTypeAddDelFlows
+  models.UeCommunicationInfo:
+    properties:
+      appId:
+        type: string
+      comms:
+        items:
+          $ref: '#/definitions/models.CommunicationCollection'
+        type: array
+      interGroupId:
+        type: string
+      supi:
+        type: string
+    type: object
+  models.UeIdReq:
+    properties:
+      gpsi:
+        type: string
+    type: object
+  models.UeIdResp:
+    properties:
+      supi:
+        type: string
+    type: object
+  models.UeMobilityInfo:
+    properties:
+      appId:
+        type: string
+      areas:
+        items:
+          $ref: '#/definitions/models.NetworkAreaInfo'
+        type: array
+      supi:
+        type: string
+      ueTrajs:
+        items:
+          $ref: '#/definitions/models.UeTrajectoryInfo'
+        type: array
+    type: object
+  models.UeTrajectoryInfo:
+    properties:
+      location:
+        $ref: '#/definitions/common_data.UserLocation'
+      ts:
+        type: string
+    type: object
+  models.UserDataCongestionCollection:
+    properties:
+      congestionLevel:
+        description: e.g., "HIGH", "MEDIUM", "LOW"
+        type: string
+      ueIpAddr:
+        $ref: '#/definitions/common_data.IpAddr'
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: This is a mock API gateway for 5G core network functions.
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: 5G API Gateway
+  version: 1.0.0
+paths:
+  /login:
+    post:
+      consumes:
+      - application/json
+      description: Logs in a user with a mock username and password and returns a
+        JWT token.
+      parameters:
+      - description: Login credentials
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/controllers.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Successful authentication
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Authenticate user and get a JWT token
+      tags:
+      - Authentication
+  /nnef-dnai-mapping/v1/subscriptions:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new subscription for DNAI mapping events.
+      parameters:
+      - description: DNAI Mapping Subscription Data
+        in: body
+        name: subData
+        required: true
+        schema:
+          $ref: '#/definitions/models.DnaiMapSub'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.DnaiMapSub'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Create a new DNAI Mapping subscription
+      tags:
+      - DNAI Mapping
+  /nnef-dnai-mapping/v1/subscriptions/{subscriptionId}:
+    delete:
+      consumes:
+      - application/json
+      description: Deletes a specific DNAI Mapping subscription.
+      parameters:
+      - description: Identifier of the subscription
+        in: path
+        name: subscriptionId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Subscription not found
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: Delete a DNAI Mapping subscription
+      tags:
+      - DNAI Mapping
+  /nnef-eas-deployment/v1/subscriptions:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new subscription for EAS deployment events.
+      parameters:
+      - description: EAS Deployment Subscription Data
+        in: body
+        name: subData
+        required: true
+        schema:
+          $ref: '#/definitions/models.EasDeploySubData'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.EasDeploySubData'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Create a new EAS Deployment subscription
+      tags:
+      - EAS Deployment
+  /nnef-eas-deployment/v1/subscriptions/{subscriptionId}:
+    delete:
+      consumes:
+      - application/json
+      description: Deletes a specific EAS Deployment subscription.
+      parameters:
+      - description: Identifier of the subscription
+        in: path
+        name: subscriptionId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Subscription not found
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: Delete an EAS Deployment subscription
+      tags:
+      - EAS Deployment
+    get:
+      consumes:
+      - application/json
+      description: Retrieves an individual EAS Deployment subscription by its ID.
+      parameters:
+      - description: Identifier of the subscription
+        in: path
+        name: subscriptionId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.EasDeploySubData'
+        "404":
+          description: Subscription not found
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: Retrieve an EAS Deployment subscription
+      tags:
+      - EAS Deployment
+  /nnef-eventexposure/v1/subscriptions:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new event exposure subscription.
+      parameters:
+      - description: Event Exposure Subscription
+        in: body
+        name: subscription
+        required: true
+        schema:
+          $ref: '#/definitions/models.NefEventExposureSubsc'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.NefEventExposureSubsc'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Create an event exposure subscription
+      tags:
+      - Event Exposure
+  /nnef-pfdmanagement/v1/applications:
+    get:
+      description: Retrieves a list of PFDs for all or specified application identifiers.
+      parameters:
+      - description: Application identifiers to filter by (comma-separated)
+        in: query
+        name: appId
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.PfdDataForApp'
+            type: array
+        "400":
+          description: Invalid parameter format
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: Fetch all PFDs or a list of PFDs for specific application identifiers
+      tags:
+      - PFD Management
+  /nnef-pfdmanagement/v1/applications/{appId}:
+    get:
+      description: Retrieves PFDs for a single, specific application identifier.
+      parameters:
+      - description: Application identifier
+        in: path
+        name: appId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.PfdDataForApp'
+        "404":
+          description: Application PFDs not found
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: Fetch PFDs for a specific application identifier
+      tags:
+      - PFD Management
+  /nnef-pfdmanagement/v1/applications/partialpull:
+    post:
+      consumes:
+      - application/json
+      description: Allows for partial retrieval and update of PFDs based on a PFD
+        update request.
+      parameters:
+      - description: PFD Update Request
+        in: body
+        name: pfdUpdateReq
+        required: true
+        schema:
+          $ref: '#/definitions/models.PfdUpdateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.PfdDataForApp'
+            type: array
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Partially retrieve and update PFDs
+      tags:
+      - PFD Management
+  /nnef-pfdmanagement/v1/subscriptions:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new subscription for PFD management events.
+      parameters:
+      - description: PFD Subscription
+        in: body
+        name: subscription
+        required: true
+        schema:
+          $ref: '#/definitions/models.PfdSubscription'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.PfdSubscription'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Create a PFD management subscription
+      tags:
+      - PFD Subscriptions
+  /nnef-pfdmanagement/v1/subscriptions/{subscriptionId}:
+    delete:
+      description: Deletes an existing PFD management subscription.
+      parameters:
+      - description: Identifier of the PFD subscription
+        in: path
+        name: subscriptionId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Subscription not found
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: Delete a PFD management subscription
+      tags:
+      - PFD Subscriptions
+    put:
+      consumes:
+      - application/json
+      description: Modifies or replaces an existing PFD management subscription.
+      parameters:
+      - description: Identifier of the PFD subscription
+        in: path
+        name: subscriptionId
+        required: true
+        type: string
+      - description: Updated PFD Subscription
+        in: body
+        name: subscription
+        required: true
+        schema:
+          $ref: '#/definitions/models.PfdSubscription'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.PfdSubscription'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "404":
+          description: Subscription not found
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: Modify a PFD management subscription
+      tags:
+      - PFD Subscriptions
+  /nnef-smcontext/v1/sm-contexts:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new SM Context, simulating the process of setting up
+        a PDU Session.
+      parameters:
+      - description: SM Context Creation Request
+        in: body
+        name: smContextReq
+        required: true
+        schema:
+          $ref: '#/definitions/models.SmContextCreateReqData'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.SmContext'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: Create a new SM Context
+      tags:
+      - SM Context
+  /nnef-smcontext/v1/sm-contexts/{smContextId}/deliver:
+    post:
+      consumes:
+      - application/json
+      description: Delivers Mobile-Originated data to a specific SM Context.
+      parameters:
+      - description: Identifier of the SM Context
+        in: path
+        name: smContextId
+        required: true
+        type: string
+      - description: Deliver Request
+        in: body
+        name: deliverReq
+        required: true
+        schema:
+          $ref: '#/definitions/models.DeliverReqData'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.SmsDeliveryData'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/gin.H'
+        "404":
+          description: SM Context not found
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: Deliver data to an SM Context
+      tags:
+      - SM Context
+  /nnef-smcontext/v1/sm-contexts/{smContextId}/release:
+    post:
+      consumes:
+      - application/json
+      description: Releases a previously created SM Context.
+      parameters:
+      - description: Identifier of the SM Context
+        in: path
+        name: smContextId
+        required: true
+        type: string
+      - description: SM Context Release Request
+        in: body
+        name: releaseReq
+        required: true
+        schema:
+          $ref: '#/definitions/models.SmContextReleaseData'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/gin.H'
+        "404":
+          description: SM Context not found
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: Release an SM Context
+      tags:
+      - SM Context
+  /nnef-smcontext/v1/sm-contexts/{smContextId}/update:
+    post:
+      consumes:
+      - application/json
+      description: Updates a previously created SM Context with new information.
+      parameters:
+      - description: Identifier of the SM Context
+        in: path
+        name: smContextId
+        required: true
+        type: string
+      - description: SM Context Update Request
+        in: body
+        name: updateReq
+        required: true
+        schema:
+          $ref: '#/definitions/models.SmContextUpdateData'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/gin.H'
+        "404":
+          description: SM Context not found
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: Update an SM Context
+      tags:
+      - SM Context
+  /nnef-smservice/v1/sm-contexts/{supi}/sendsms:
+    post:
+      consumes:
+      - multipart/related
+      description: Sends an SMS payload for a given UE. The request body is multipart/related.
+      parameters:
+      - description: Identifier of the UE (SUPI)
+        in: path
+        name: supi
+        required: true
+        type: string
+      - description: SMS Payload
+        in: body
+        name: request
+        required: true
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.SmsDeliveryData'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/gin.H'
+        "415":
+          description: Unsupported Media Type
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: Send SMS payload
+      tags:
+      - SMS Service
+  /nnef-traffic-influence-data/v1/subscriptions:
+    get:
+      description: Retrieves a list of all existing traffic influence subscriptions.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.TrafficInfluDataSub'
+            type: array
+      summary: Read all traffic influence subscriptions
+      tags:
+      - Traffic Influence Subscriptions
+    post:
+      consumes:
+      - application/json
+      description: Creates a new subscription to monitor and report on traffic influence
+        data.
+      parameters:
+      - description: Traffic Influence Subscription
+        in: body
+        name: subscription
+        required: true
+        schema:
+          $ref: '#/definitions/models.TrafficInfluDataSub'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.TrafficInfluDataSub'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: Create a new traffic influence subscription
+      tags:
+      - Traffic Influence Subscriptions
+  /nnef-traffic-influence-data/v1/subscriptions/{subscriptionId}:
+    delete:
+      description: Deletes a specific traffic influence subscription by its ID.
+      parameters:
+      - description: Identifier of the traffic influence subscription
+        in: path
+        name: subscriptionId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Subscription not found
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: Delete a traffic influence subscription
+      tags:
+      - Traffic Influence Subscriptions
+    get:
+      description: Retrieves the details of a specific traffic influence subscription
+        by its ID.
+      parameters:
+      - description: Identifier of the traffic influence subscription
+        in: path
+        name: subscriptionId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.TrafficInfluDataSub'
+        "404":
+          description: Subscription not found
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: Read an individual traffic influence subscription
+      tags:
+      - Traffic Influence Subscriptions
+    put:
+      consumes:
+      - application/json
+      description: Replaces an existing traffic influence subscription with new data.
+      parameters:
+      - description: Identifier of the traffic influence subscription
+        in: path
+        name: subscriptionId
+        required: true
+        type: string
+      - description: Updated Traffic Influence Subscription
+        in: body
+        name: subscription
+        required: true
+        schema:
+          $ref: '#/definitions/models.TrafficInfluDataSub'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.TrafficInfluDataSub'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/gin.H'
+        "404":
+          description: Subscription not found
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: Replace an individual traffic influence subscription
+      tags:
+      - Traffic Influence Subscriptions
+  /nnef-ueid/v1/fetch:
+    post:
+      consumes:
+      - application/json
+      description: Fetches the Internal UE Identifier (SUPI) for a given External
+        UE Identifier (e.g., GPSI).
+      parameters:
+      - description: UE ID Request
+        in: body
+        name: ueidReq
+        required: true
+        schema:
+          $ref: '#/definitions/models.UeIdReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.UeIdResp'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/gin.H'
+        "404":
+          description: UE ID not found
+      summary: Fetch an Internal UE Identifier (SUPI)
+      tags:
+      - UEID
+schemes:
+- http
+securityDefinitions:
+  ApiKeyAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

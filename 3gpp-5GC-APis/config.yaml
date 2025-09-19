@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/oapi-codegen/oapi-codegen/HEAD/configuration-schema.json
+package: nnefAuthentication
+output: authentication.go
+output-options:
+  skip-prune: true
+generate:
+  models: true
+  
+import-mapping:
+  TS29571_CommonData.yaml: ./TS29571_CommonData.yaml
+  TS29510_Nnrf_NFManagement.yaml: ./TS29510_Nnrf_NFManagement.yaml
